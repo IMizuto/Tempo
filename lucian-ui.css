@@ -1,0 +1,1155 @@
+/* Tempo Lucian Interactive UI Layer (MIT License (c) 2026 Seokwoooo — adapted for Tempo Native)
+ * Strictly maps --ux-* tokens to web/tokens.css; keeps Vietnamese font, 0 blur on scrolling panels,
+ * 0 filter on resting chrome, @media (hover: hover), and prefers-reduced-motion.
+ */
+
+.ux {
+  font-family: inherit;
+  --ux-bg: var(--bg-canvas);
+  --ux-surface: var(--surface-panel-strong);
+  --ux-surface-2: var(--surface-wash);
+  --ux-line: var(--surface-border);
+  --ux-line-2: var(--surface-divider);
+  --ux-ink: var(--ink-primary);
+  --ux-ink-2: var(--ink-secondary);
+  --ux-ink-3: var(--ink-muted);
+  --ux-accent: var(--tint-glow);
+  --ux-accent-ink: var(--ink-on-glow);
+  --ux-mint: var(--semantic-ok);
+  --ux-warn: var(--semantic-warn);
+  --ux-danger: var(--semantic-danger);
+  --ux-ease: var(--ease-native);
+  --ux-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ux-shadow-strong: rgba(17, 18, 20, 0.22);
+}
+
+html[data-theme="dark"] .ux {
+  --ux-shadow-strong: rgba(0, 0, 0, 0.56);
+}
+
+/* =====================================================================
+ * #447 Day-night dark mode toggle (compact 62x34px inside 44px header)
+ * ===================================================================== */
+.fluid-header .u447-b {
+  position: relative;
+  width: 62px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: #4FA8F7;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.24),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.28),
+    0 0 0 0.5px rgba(17, 18, 20, 0.14),
+    var(--shadow-panel);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform 0.28s var(--ux-spring);
+}
+
+.fluid-header .u447-b:active {
+  transform: scale(0.95);
+}
+
+.fluid-header .u447-b:focus-visible {
+  outline: 2px solid var(--tint-amber);
+  outline-offset: 2px;
+}
+
+.fluid-header .u447-b:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.u447-b > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+.u447-sky {
+  inset: 0;
+  background: linear-gradient(180deg, #3E97EC, #86C8FF);
+  transition: opacity 0.45s var(--ux-ease);
+}
+
+.u447-ngt {
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, #151840, #2C3170);
+  transition: opacity 0.45s var(--ux-ease);
+}
+
+.u447-halo {
+  left: 4px;
+  top: 4px;
+  width: 26px;
+  height: 26px;
+  transition: transform 0.52s var(--ux-spring);
+}
+
+.u447-halo i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translate(-50%, -50%);
+}
+
+.u447-halo i:nth-child(1) { width: 40px; height: 40px; }
+.u447-halo i:nth-child(2) { width: 54px; height: 54px; background: rgba(255, 255, 255, 0.1); }
+.u447-halo i:nth-child(3) { width: 68px; height: 68px; background: rgba(255, 255, 255, 0.06); }
+
+.u447-cl {
+  right: -6px;
+  bottom: -6px;
+  width: 48px;
+  height: 24px;
+  transition: transform 0.45s var(--ux-ease) 0.03s;
+}
+
+.u447-sr {
+  left: 6px;
+  top: 4px;
+  width: 34px;
+  height: 24px;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: transform 0.45s var(--ux-ease), opacity 0.35s var(--ux-ease);
+}
+
+.u447-sr path,
+.u447-sr circle {
+  fill: #FFFFFF;
+}
+
+.u447-th {
+  left: 4px;
+  top: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFE27A, #FFC21F 60%, #F2A900);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.28),
+    inset -2px -2px 4px rgba(190, 110, 0, 0.35),
+    inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.5);
+  transition: transform 0.52s var(--ux-spring);
+}
+
+.u447-th::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #F4F3FA, #D6D3E6 65%, #B9B5CF);
+  box-shadow:
+    inset -2px -2px 4px rgba(70, 64, 110, 0.35),
+    inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  transition: opacity 0.35s var(--ux-ease) 0.08s;
+}
+
+.u447-th svg {
+  position: absolute;
+  inset: 0;
+  width: 26px;
+  height: 26px;
+}
+
+.u447-th circle {
+  fill: #A9A4C4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.01);
+  transition: opacity 0.25s var(--ux-ease), transform 0.4s var(--ux-spring);
+}
+
+.u447-b[aria-checked="true"] .u447-ngt { opacity: 1; }
+.u447-b[aria-checked="true"] .u447-halo { transform: translateX(28px); }
+.u447-b[aria-checked="true"] .u447-th { transform: translateX(28px) rotate(190deg); }
+.u447-b[aria-checked="true"] .u447-th::before { opacity: 1; }
+.u447-b[aria-checked="true"] .u447-th circle { opacity: 1; transform: scale(1); transition-delay: 0.16s; }
+.u447-b[aria-checked="true"] .u447-cl { transform: translateY(26px); transition-delay: 0s; }
+.u447-b[aria-checked="true"] .u447-sr { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+
+/* =====================================================================
+ * #070 Stacking toasts (anchored top below header, downward fan-out)
+ * ===================================================================== */
+.toast-container.u070-zone {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 58px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(358px, calc(100vw - 24px));
+  height: 0;
+  z-index: 95;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  outline: none;
+}
+
+.u070-t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 18px;
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  box-shadow:
+    inset 0 1px 0 var(--surface-rim),
+    0 0 0 0.5px var(--ux-line),
+    0 14px 28px -16px var(--ux-shadow-strong);
+  transform-origin: 50% 0%;
+  transform: translate(var(--dx, 0px), var(--y, 0px)) scale(var(--s, 1));
+  opacity: var(--o, 1);
+  transition: transform 0.42s var(--ux-spring), opacity 0.28s var(--ux-ease);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.u070-t.drag {
+  transition: none;
+}
+
+.u070-t.enter {
+  transform: translateY(-28px) scale(0.92);
+  opacity: 0;
+}
+
+.u070-t.leave {
+  transform: translate(var(--dx, 0px), var(--y, 0px)) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.u070-t.leave.side {
+  transform: translate(calc(var(--dir, 1) * 380px), var(--y, 0px)) rotate(calc(var(--dir, 1) * 6deg));
+  opacity: 0;
+}
+
+.u070-t > * {
+  transition: opacity 0.2s var(--ux-ease);
+}
+
+.u070-t.back > * {
+  opacity: 0;
+}
+
+.u070-ic {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: var(--c);
+}
+
+.u070-ic svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u070-tx {
+  flex: 1;
+  min-width: 0;
+}
+
+.u070-tx b {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ux-ink);
+  word-break: break-word;
+}
+
+.u070-tx small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ux-ink-3);
+}
+
+.u070-act {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ux-surface-2);
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--ux-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.u070-x {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--ux-ink-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u070-x svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.u070-act:focus-visible,
+.u070-x:focus-visible {
+  outline: 2px solid var(--tint-amber);
+  outline-offset: 1px;
+}
+
+.u070-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0.55;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--left, 1));
+  pointer-events: none;
+}
+
+/* =====================================================================
+ * #460 Gooey FAB menu (filter ONLY active while open -> 0% GPU at rest)
+ * ===================================================================== */
+.u460 {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.u460-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.u460-scrim {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 19;
+  transition: opacity 0.24s var(--ux-ease), visibility 0s linear 0.24s;
+}
+
+.u460-scrim.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.24s var(--ux-ease), visibility 0s;
+}
+
+.u460-stage {
+  position: absolute;
+  left: 31px;
+  top: 31px;
+  width: 0;
+  height: 0;
+}
+
+.u460-sh {
+  position: absolute;
+  left: -210px;
+  top: -210px;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+}
+
+.u460-goo {
+  position: absolute;
+  inset: 0;
+  filter: none;
+}
+
+.u460-bb {
+  position: absolute;
+  left: 210px;
+  top: 210px;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border-radius: 50%;
+  background: var(--ux-accent);
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px)) scale(var(--u460-sc, 0.52));
+  transition: transform 0.36s cubic-bezier(0.55, -0.25, 0.4, 1);
+  transition-delay: calc((3 - var(--u460-i, 0)) * 28ms);
+}
+
+.u460-bb.is-fab {
+  width: 62px;
+  height: 62px;
+  margin: -31px;
+  transform: none;
+  transition: none;
+  box-shadow: var(--shadow-glow);
+}
+
+.u460.is-open .u460-bb:not(.is-fab) {
+  --u460-sc: 1;
+  transition: transform 0.52s cubic-bezier(0.3, 1.38, 0.45, 1);
+  transition-delay: calc(var(--u460-i, 0) * 38ms);
+}
+
+.u460 .u460-fab {
+  position: absolute;
+  left: -31px;
+  top: -31px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ux-accent-ink);
+  z-index: 3;
+}
+
+.u460 .u460-fab svg {
+  transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.u460.is-open .u460-fab svg {
+  transform: rotate(135deg);
+}
+
+.u460-ic {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+
+.u460-a {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--ux-accent-ink);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px)) scale(0.5);
+  transition:
+    transform 0.36s cubic-bezier(0.55, -0.25, 0.4, 1),
+    opacity 0.14s var(--ux-ease),
+    visibility 0s linear 0.36s;
+  transition-delay: calc((3 - var(--u460-i, 0)) * 28ms), 0s, 0s;
+}
+
+.u460.is-open .u460-a {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px)) scale(1);
+  transition:
+    transform 0.52s cubic-bezier(0.3, 1.38, 0.45, 1),
+    opacity 0.22s var(--ux-ease),
+    visibility 0s;
+  transition-delay: calc(var(--u460-i, 0) * 38ms), calc(var(--u460-i, 0) * 38ms + 0.1s), 0s;
+}
+
+.u460-a svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u460-lbl {
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  font-size: 0.74rem;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: 0 0 0 0.5px var(--ux-line), 0 8px 18px -10px var(--ux-shadow-strong);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ux-ease), transform 0.26s var(--ux-ease);
+}
+
+.u460.is-open .u460-a .u460-lbl {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translateY(-50%) translateX(0);
+  transition-delay: calc(var(--u460-i, 0) * 38ms + 0.14s);
+}
+
+.u460-a:active {
+  transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px)) scale(0.92);
+}
+
+.u460-a:focus-visible,
+.u460 .u460-fab:focus-visible {
+  outline: 2px solid var(--tint-amber);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+ * #438 Loading-to-done button (0 blur on text transition)
+ * ===================================================================== */
+.u438-b {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.26s var(--ux-ease),
+    box-shadow 0.26s var(--ux-ease),
+    transform 0.22s var(--ux-spring);
+}
+
+.u438-l {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: opacity 0.18s var(--ux-ease), transform 0.22s var(--ux-ease);
+}
+
+.u438-b[data-s="busy"] .u438-l,
+.u438-b[data-s="ok"] .u438-l {
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+.u438-sp,
+.u438-ck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  opacity: 0;
+  transform: scale(0.45);
+  pointer-events: none;
+  transition: opacity 0.18s var(--ux-ease), transform 0.3s cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+.u438-sp {
+  border-radius: 50%;
+  border: 2.4px solid rgba(28, 21, 8, 0.26);
+  border-top-color: currentColor;
+  animation: u438-spin 0.65s linear infinite;
+}
+
+@keyframes u438-spin {
+  to { transform: rotate(360deg); }
+}
+
+.u438-b[data-s="busy"] .u438-sp {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.u438-ck {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u438-ck path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.28s var(--ux-ease) 0.06s;
+}
+
+.u438-b[data-s="ok"] {
+  background: var(--ux-mint) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.02);
+}
+
+.u438-b[data-s="ok"] .u438-ck {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.u438-b[data-s="ok"] .u438-ck path {
+  stroke-dashoffset: 0;
+}
+
+/* =====================================================================
+ * #003 Hold-to-delete button (0.85s hold inside confirm sheet, 0 blur)
+ * ===================================================================== */
+.u003-btn {
+  --p: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--ux-danger) 12%, var(--ux-surface)) !important;
+  color: var(--ux-danger) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ux-danger) 42%, transparent);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.24s var(--ux-spring), opacity 0.2s var(--ux-ease);
+}
+
+.u003-btn:focus-visible {
+  outline: 2px solid var(--ux-danger);
+  outline-offset: 2px;
+}
+
+.u003-lab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.u003-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ux-danger);
+  color: #FFFFFF;
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0 round 9999px);
+  pointer-events: none;
+}
+
+.u003-btn.is-holding {
+  transform: scale(0.96);
+}
+
+/* =====================================================================
+ * #470 Undo row delete + floating countdown pill (0 blur, 5s window)
+ * ===================================================================== */
+.u470-row {
+  transition: transform 0.28s var(--ux-ease), opacity 0.22s var(--ux-ease);
+}
+
+.u470-row.is-gone {
+  transform: translateX(-34px) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.u470-row.is-back {
+  transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.26s var(--ux-ease);
+}
+
+.u470-undo {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 96;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ux-ink);
+  color: var(--bg-canvas);
+  font-size: 0.82rem;
+  font-weight: 650;
+  white-space: nowrap;
+  max-width: calc(100vw - 28px);
+  box-shadow: 0 14px 30px -12px var(--ux-shadow-strong), 0 2px 6px -2px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate(-50%, 18px) scale(0.9);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.34s var(--ux-spring),
+    opacity 0.22s var(--ux-ease),
+    visibility 0s linear 0.34s;
+}
+
+.u470-undo.is-on {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.2s var(--ux-ease),
+    visibility 0s;
+}
+
+.u470-undo:active {
+  transform: translate(-50%, 0) scale(0.95);
+}
+
+.u470-rg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.u470-rg svg {
+  position: absolute;
+  inset: 0;
+  width: 24px;
+  height: 24px;
+  transform: rotate(-90deg);
+}
+
+.u470-rg circle {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.u470-rg .bg {
+  stroke: currentColor;
+  opacity: 0.22;
+}
+
+.u470-rg .fg {
+  stroke: var(--tint-glow);
+  stroke-linecap: round;
+}
+
+.u470-rg b {
+  font-size: 0.66rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.u470-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
+}
+
+.u470-cta {
+  color: var(--tint-glow);
+  font-weight: 700;
+}
+
+/* =====================================================================
+ * #041 Notched bottom tab bar (pure CSS grid track — 0.00px drift on any DPI/zoom/width)
+ * ===================================================================== */
+.bottom-pill-nav.u041-nav {
+  position: relative;
+  overflow: visible;
+  --tab-idx: 0;
+  --bub-w: 44px;
+}
+
+.u041-track {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bottom-pill-nav.u041-nav.is-no-debts,
+.bottom-pill-nav.u041-nav.is-no-debts .u041-track {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.u041-slot {
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transform: translate3d(calc(var(--tab-idx, 0) * (100% + 2px)), 0, 0);
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+.u041-notch-bub {
+  margin-top: -17px;
+  width: var(--bub-w);
+  height: var(--bub-w);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ux-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    var(--shadow-glow);
+  pointer-events: none;
+}
+
+.bottom-pill-nav.u041-nav .nav-pill {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.bottom-pill-nav.u041-nav .nav-pill svg {
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), color 0.22s var(--ux-ease);
+}
+
+.bottom-pill-nav.u041-nav .nav-pill span {
+  transition: transform 0.28s var(--ux-ease), color 0.22s var(--ux-ease);
+}
+
+.bottom-pill-nav.u041-nav .nav-pill.active svg {
+  transform: translateY(-14px);
+  color: var(--ux-accent-ink);
+  stroke-width: 2.15;
+}
+
+.bottom-pill-nav.u041-nav .nav-pill.active span {
+  color: var(--ux-ink);
+  font-weight: 700;
+  transform: translateY(1px);
+}
+
+/* =====================================================================
+ * #047 Period segmented control & #039 Sliding pill tabs (0 blur)
+ * ===================================================================== */
+.u047-seg,
+.u039-tabs {
+  position: relative;
+  isolation: isolate;
+}
+
+.u047-knob,
+.u039-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translate3d(var(--kx, 0px), var(--ky, 0px), 0);
+  width: var(--kw, 0px);
+  height: var(--kh, 0px);
+  transition:
+    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.18s var(--ux-ease);
+}
+
+.u047-knob {
+  background: var(--ux-surface);
+  box-shadow: 0 1px 2px rgba(17, 18, 20, 0.08), 0 0 0 0.5px var(--ux-line);
+}
+
+.u039-knob {
+  background: var(--ux-ink);
+  box-shadow: 0 4px 12px -6px var(--ux-shadow-strong);
+}
+
+.u047-knob.is-ready,
+.u039-knob.is-ready {
+  opacity: 1;
+}
+
+.u047-seg > button,
+.u039-tabs > button {
+  position: relative;
+  z-index: 1;
+}
+
+.u047-seg.has-knob > button.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.u039-tabs.has-knob > button.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--bg-canvas) !important;
+  box-shadow: none !important;
+}
+
+/* =====================================================================
+ * #014 To-do checklist tick draw + smooth strike-through on paid debts
+ * ===================================================================== */
+.check-pill-btn.paid svg polyline {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 0;
+  animation: u014-tick 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes u014-tick {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+
+.check-pill-btn.paid {
+  transition: transform 0.26s var(--ux-spring), background-color 0.2s var(--ux-ease), color 0.2s var(--ux-ease);
+}
+
+.check-pill-btn:active {
+  transform: scale(0.91);
+}
+
+.debt-item-card .debt-item-title,
+.sub-item-row .sub-item-title {
+  position: relative;
+  display: inline-block;
+  transition: color 0.22s var(--ux-ease), opacity 0.22s var(--ux-ease);
+}
+
+.debt-item-card.is-paid .debt-item-title,
+.sub-item-row:has(.check-pill-btn.paid) .sub-item-title {
+  opacity: 0.62;
+  text-decoration: line-through;
+  text-decoration-color: var(--ux-ink-3);
+  text-decoration-thickness: 1.5px;
+}
+
+/* =====================================================================
+ * #035 Money transfer amount (live bouncing VND readout + quick chips)
+ * ===================================================================== */
+.u035-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px;
+  min-height: 36px;
+  padding: 2px 2px 4px;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ux-ink);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.u035-readout.is-empty {
+  color: var(--ux-ink-3);
+}
+
+.u035-ch {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.u035-ch.is-pop {
+  animation: u035-pop 0.24s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes u035-pop {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.u035-unit {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ux-ink-3);
+  margin-left: 2px;
+}
+
+.u035-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* =====================================================================
+ * #098 Live metric rolling transition & #096 Interactive scrub chart
+ * ===================================================================== */
+.u098-roll {
+  animation: u098-roll-in 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes u098-roll-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-wrap.u096-wrap {
+  position: relative;
+}
+
+.chart-wrap.u096-wrap .chart-svg {
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chart-wrap.u096-wrap.is-scrubbing .chart-svg {
+  touch-action: none;
+}
+
+.u096-tip {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: var(--ux-ink);
+  color: var(--bg-canvas);
+  font-size: 0.7rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.16s var(--ux-ease), transform 0.18s var(--ux-ease);
+}
+
+.chart-wrap.u096-wrap.is-scrubbing .u096-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.u096-split-veil {
+  pointer-events: none;
+  transition: opacity 0.16s var(--ux-ease);
+}
+
+.chart-wrap.u096-wrap .u096-guide,
+.chart-wrap.u096-wrap .u096-dot,
+.chart-wrap.u096-wrap .u096-split-veil {
+  opacity: 0;
+}
+
+.chart-wrap.u096-wrap.is-scrubbing .u096-guide,
+.chart-wrap.u096-wrap.is-scrubbing .u096-dot {
+  opacity: 1;
+}
+
+.chart-wrap.u096-wrap.is-scrubbing .u096-split-veil {
+  opacity: 0.56;
+}
+
+@media (hover: hover) {
+  .u070-x:hover {
+    background: var(--ux-surface-2);
+    color: var(--ux-ink);
+  }
+  .u070-act:hover {
+    background: var(--surface-wash-hover);
+  }
+  .u460.is-open .u460-a:hover {
+    transform: translate(var(--u460-tx, 0px), var(--u460-ty, 0px)) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-header .u447-b,
+  .u447-sky,
+  .u447-ngt,
+  .u447-halo,
+  .u447-cl,
+  .u447-sr,
+  .u447-th,
+  .u447-th::before,
+  .u447-th circle,
+  .u070-t,
+  .u070-t > *,
+  .u460-scrim,
+  .u460-bb,
+  .u460-a,
+  .u460-lbl,
+  .u460 .u460-fab svg,
+  .u438-b,
+  .u438-l,
+  .u438-sp,
+  .u438-ck,
+  .u438-ck path,
+  .u003-btn,
+  .u470-row,
+  .u470-undo,
+  .u041-slot,
+  .bottom-pill-nav.u041-nav .nav-pill svg,
+  .u047-knob,
+  .u039-knob,
+  .check-pill-btn.paid svg polyline,
+  .u035-ch.is-pop,
+  .u098-roll,
+  .u096-tip,
+  .u096-split-veil {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#F6F6F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tempo" />
+  <title>Tempo — Lịch Học Ca Làm &amp; Ví Thông Minh</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/tempo-icon.svg" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="lucian-ui.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="fluid-header" role="banner">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">Tempo</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-header-import" class="icon-pill-btn" type="button" title="Nhập hoặc Xuất dữ liệu JSON">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>JSON</span>
+        </button>
+        <button id="btn-header-settings" class="icon-circle-btn" type="button" aria-label="Cài đặt, Sao lưu và Cập nhật" title="Cài đặt, Sao lưu &amp; OTA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="btn-theme-toggle" class="ux u447-b" type="button" role="switch" aria-checked="false" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng / Tối">
+          <span class="u447-sky" aria-hidden="true"></span>
+          <span class="u447-ngt" aria-hidden="true"></span>
+          <svg class="u447-sr" viewBox="0 0 90 58" aria-hidden="true">
+            <path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z"></path>
+            <path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"></path>
+            <path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"></path>
+            <path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"></path>
+            <circle cx="7" cy="31" r="1.4"></circle>
+            <circle cx="50" cy="42" r="1.2"></circle>
+            <circle cx="68" cy="10" r="1.4"></circle>
+            <circle cx="36" cy="51" r="1.1"></circle>
+          </svg>
+          <span class="u447-halo" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="u447-cl" viewBox="0 0 136 68" aria-hidden="true">
+            <g fill="#CFE7FF"><circle cx="34" cy="46" r="18"></circle><circle cx="58" cy="36" r="20"></circle><circle cx="86" cy="40" r="18"></circle><circle cx="110" cy="28" r="21"></circle><circle cx="132" cy="40" r="18"></circle></g>
+            <g fill="#FFFFFF"><circle cx="22" cy="60" r="16"></circle><circle cx="46" cy="52" r="18"></circle><circle cx="74" cy="56" r="18"></circle><circle cx="98" cy="46" r="19"></circle><circle cx="124" cy="54" r="19"></circle></g>
+          </svg>
+          <span class="u447-th" aria-hidden="true">
+            <svg viewBox="0 0 62 62"><circle cx="22" cy="24" r="6.5"></circle><circle cx="40" cy="38" r="8"></circle><circle cx="39" cy="18" r="3.6"></circle></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-scroll" id="main-scroll">
+      <section id="panel-calendar" class="tab-panel active" role="tabpanel" aria-labelledby="nav-calendar"></section>
+      <section id="panel-wallet" class="tab-panel" role="tabpanel" aria-labelledby="nav-wallet" hidden></section>
+      <section id="panel-debts" class="tab-panel" role="tabpanel" aria-labelledby="nav-debts" hidden></section>
+      <section id="panel-ledger" class="tab-panel" role="tabpanel" aria-labelledby="nav-ledger" hidden></section>
+    </main>
+
+    <div class="bottom-dock-wrap">
+      <nav class="bottom-pill-nav" role="tablist" aria-label="Điều hướng chính">
+        <button id="nav-calendar" class="nav-pill active" type="button" role="tab" aria-selected="true" data-tab="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Lịch</span>
+        </button>
+        <button id="nav-wallet" class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"></path>
+            <path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"></path>
+            <circle cx="17" cy="13.5" r="1"></circle>
+          </svg>
+          <span>Ví</span>
+        </button>
+        <button id="nav-debts" class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="debts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>Dư nợ</span>
+        </button>
+        <button id="nav-ledger" class="nav-pill" type="button" role="tab" aria-selected="false" data-tab="ledger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+          <span>Chi tiêu</span>
+        </button>
+      </nav>
+      <div id="fab-gooey-root" class="ux u460">
+        <svg class="u460-defs" aria-hidden="true" focusable="false">
+          <filter id="tempo-goo" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"></feGaussianBlur>
+            <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"></feColorMatrix>
+            <feComposite in="SourceGraphic" in2="g" operator="atop"></feComposite>
+          </filter>
+        </svg>
+        <div class="u460-scrim" aria-hidden="true"></div>
+        <div class="u460-stage">
+          <div class="u460-sh" aria-hidden="true">
+            <div class="u460-goo">
+              <i class="u460-bb" style="--u460-i:0"></i>
+              <i class="u460-bb" style="--u460-i:1"></i>
+              <i class="u460-bb" style="--u460-i:2"></i>
+              <i class="u460-bb" style="--u460-i:3"></i>
+              <i class="u460-bb is-fab"></i>
+            </div>
+          </div>
+          <div class="u460-ic" role="group" aria-label="Tác vụ nhanh">
+            <button type="button" class="u460-a" style="--u460-i:0" data-fab-action="quick-tx" aria-label="Ghi chi tiêu" tabindex="-1">
+              <span class="u460-lbl">Ghi chi tiêu</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M17 8.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.3 5 1.4 5 3.2-2.2 3-5 3-5-1.1-5-3"></path></svg>
+            </button>
+            <button type="button" class="u460-a" style="--u460-i:1" data-fab-action="receipt-scan" aria-label="Chụp ảnh món" tabindex="-1">
+              <span class="u460-lbl">Chụp ảnh món</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.4-2h5.6l1.4 2h1.3A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"></path><circle cx="12" cy="12.4" r="3.4"></circle></svg>
+            </button>
+            <button type="button" class="u460-a" style="--u460-i:2" data-fab-action="add-debt" aria-label="Ghi dư nợ" tabindex="-1">
+              <span class="u460-lbl">Ghi dư nợ</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            </button>
+            <button type="button" class="u460-a" style="--u460-i:3" data-fab-action="pick-shift" aria-label="Thêm lịch hoặc đổi ca" tabindex="-1">
+              <span class="u460-lbl">Thêm lịch / Ca</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </button>
+          </div>
+          <button id="btn-quick-add-tx" class="nav-fab-btn u460-fab" type="button" aria-label="Mở tác vụ nhanh" aria-expanded="false" title="Ghi nhanh / Tác vụ nhanh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-sheet" class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="modal-title" class="sheet-title">Thao tác</h2>
+        <button id="modal-close-btn" class="icon-circle-btn" type="button" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container ux u070-zone" role="region" aria-label="Thông báo" aria-live="polite"></div>
+  <input type="file" id="json-file-input" accept=".json,application/json" hidden />
+  <input type="file" id="timetable-file-input" accept=".ics,.json,.csv,.tsv,.txt,text/calendar,application/json,text/csv" hidden />
+  <input type="file" id="receipt-camera-input" accept="image/*" capture="environment" hidden />
+  <input type="file" id="receipt-gallery-input" accept="image/*" hidden />
+
+  <script src="js/wasm-bridge.js"></script>
+  <script src="js/receipt-store.js"></script>
+  <script src="js/receipt-scanner.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/tlu-extractor.js"></script>
+  <script src="js/timetable-ocr.js"></script>
+  <script src="js/importer-ui.js"></script>
+  <script src="js/calendar-ui.js"></script>
+  <script src="js/wallet-ui.js"></script>
+  <script src="js/ledger-ui.js"></script>
+  <script src="js/lucian-ui.js"></script>
+  <script src="js/qr-svg.js"></script>
+  <script src="js/family-sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

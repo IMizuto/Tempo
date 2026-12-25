@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#F6F6F4" />
+  <title>Tempo Lịch Học</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/tempo-icon.svg" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="lucian-ui.css" />
+  <style>
+    .family-main {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+    .family-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+    .family-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .family-auth-banner {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .family-onboard-card {
+      margin-top: 12px;
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .family-onboard-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      margin: 0 auto 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cobalt-soft, rgba(37, 99, 235, 0.12));
+      color: var(--cobalt);
+    }
+    .family-onboard-mark svg {
+      width: 28px;
+      height: 28px;
+    }
+    .family-onboard-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .family-spin svg {
+      animation: family-rot 0.85s linear infinite;
+    }
+    @keyframes family-rot {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .family-spin svg { animation: none; }
+    }
+    .event-card[data-action="open-detail-course"],
+    .event-card[data-action="open-detail-event"] {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="fluid-header" role="banner">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">Tempo</span>
+          <span class="family-brand-sub">Lịch học</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-family-refresh" class="icon-circle-btn" type="button" aria-label="Đồng bộ lịch học" title="Đồng bộ lịch học">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+        <button id="btn-family-settings" class="icon-circle-btn" type="button" aria-label="Cài đặt và Thông báo" title="Cài đặt &amp; Thông báo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="btn-theme-toggle" class="ux u447-b" type="button" role="switch" aria-checked="false" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng / Tối">
+          <span class="u447-sky" aria-hidden="true"></span>
+          <span class="u447-ngt" aria-hidden="true"></span>
+          <svg class="u447-sr" viewBox="0 0 90 58" aria-hidden="true">
+            <path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z"></path>
+            <path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"></path>
+            <path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"></path>
+            <path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"></path>
+            <circle cx="7" cy="31" r="1.4"></circle>
+            <circle cx="50" cy="42" r="1.2"></circle>
+            <circle cx="68" cy="10" r="1.4"></circle>
+            <circle cx="36" cy="51" r="1.1"></circle>
+          </svg>
+          <span class="u447-halo" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="u447-cl" viewBox="0 0 136 68" aria-hidden="true">
+            <g fill="#CFE7FF"><circle cx="34" cy="46" r="18"></circle><circle cx="58" cy="36" r="20"></circle><circle cx="86" cy="40" r="18"></circle><circle cx="110" cy="28" r="21"></circle><circle cx="132" cy="40" r="18"></circle></g>
+            <g fill="#FFFFFF"><circle cx="22" cy="60" r="16"></circle><circle cx="46" cy="52" r="18"></circle><circle cx="74" cy="56" r="18"></circle><circle cx="98" cy="46" r="19"></circle><circle cx="124" cy="54" r="19"></circle></g>
+          </svg>
+          <span class="u447-th" aria-hidden="true">
+            <svg viewBox="0 0 62 62"><circle cx="22" cy="24" r="6.5"></circle><circle cx="40" cy="38" r="8"></circle><circle cx="39" cy="18" r="3.6"></circle></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-scroll family-main" id="main-scroll">
+      <div id="family-auth-banner" class="warn-strip family-auth-banner" hidden>
+        <span id="family-auth-text">Mã kết nối đã thay đổi. Vui lòng quét lại mã QR mới.</span>
+        <button id="btn-banner-rescan" class="btn-soft active" type="button" style="white-space:nowrap;flex-shrink:0">Quét lại QR</button>
+      </div>
+
+      <div id="family-sync-bar" class="family-sync-bar" hidden>
+        <span id="family-sync-status">Đang đồng bộ...</span>
+        <span id="family-notify-pill" class="badge badge-emerald" style="padding:1px 7px;font-size:0.66rem" hidden></span>
+      </div>
+
+      <section id="family-onboarding" class="glass-card family-onboard-card" hidden>
+        <div class="family-onboard-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"></path>
+          </svg>
+        </div>
+        <h1 class="card-title" style="font-size:1.25rem;margin-bottom:6px">Kết nối lịch học của con</h1>
+        <p class="card-sub" style="margin:0 auto;max-width:300px">Quét mã QR từ ứng dụng Tempo trên máy con để tự động xem lịch học, buổi nghỉ và ghi chú mỗi ngày.</p>
+        <p id="family-onboard-error" class="warn-strip" style="margin:14px 0 0;text-align:left" hidden></p>
+        <div class="family-onboard-actions">
+          <button id="btn-onboard-scan" class="btn-primary" type="button">Quét mã QR bằng Camera</button>
+          <button id="btn-onboard-gallery" class="btn-soft active" type="button">Chọn ảnh QR từ thư viện</button>
+          <button id="btn-onboard-manual" class="btn-soft" type="button">Nhập mã ghép nối thủ công</button>
+          <button id="btn-onboard-demo" class="btn-soft" type="button" hidden>Xem thử giao diện mẫu</button>
+        </div>
+      </section>
+
+      <section id="panel-calendar" class="tab-panel active" role="region" aria-label="Lịch học của con" hidden></section>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-sheet" class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="modal-title" class="sheet-title">Chi tiết</h2>
+        <button id="modal-close-btn" class="icon-circle-btn" type="button" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container ux u070-zone" role="region" aria-label="Thông báo" aria-live="polite"></div>
+
+  <script src="js/calendar-ui.js"></script>
+  <script src="js/lucian-ui.js"></script>
+  <script src="js/family-app.js"></script>
+</body>
+</html>

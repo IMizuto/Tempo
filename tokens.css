@@ -1,0 +1,113 @@
+/* Tempo Native Design Tokens (stringers.io Native, Light/Dark, 120Hz) */
+
+:root {
+  color-scheme: light;
+
+  /* Font & Hero */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hero-weight: 500;
+
+  /* Radius (strictly 6 steps: 4 / 8 / 24 / 26 / 28 / 9999px) */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 24px;
+  --r-lg: 26px;
+  --r-sheet: 28px;
+  --r-pill: 9999px;
+
+  /* Blur, Rim & Motion */
+  --blur-chrome: blur(24px) saturate(180%);
+  --rim-width: 0.5px;
+  --ease-native: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Canvas & Atmosphere (static gradient, 0ms GPU blur) */
+  --bg-canvas: #F6F6F4;
+  --bg-mist: #DCE5EB;
+  --bg-glow: #F2C97A;
+  --bg-atmosphere:
+    radial-gradient(420px 360px at 14% -6%, rgba(220, 229, 235, 0.92) 0%, rgba(220, 229, 235, 0.36) 46%, transparent 74%),
+    radial-gradient(360px 320px at 88% 4%, rgba(242, 201, 122, 0.34) 0%, rgba(242, 201, 122, 0.12) 48%, transparent 74%),
+    radial-gradient(400px 340px at 50% 102%, rgba(220, 229, 235, 0.50) 0%, transparent 72%);
+
+  /* Glass Surfaces (scrolling panels: 0.78 light / no blur; floating chrome: blur 24px) */
+  --surface-panel: rgba(255, 255, 255, 0.78);
+  --surface-panel-strong: rgba(255, 255, 255, 0.90);
+  --surface-panel-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.05) 36%, transparent 62%);
+  --surface-chrome: rgba(255, 255, 255, 0.74);
+  --surface-chrome-strong: rgba(252, 252, 250, 0.90);
+  --surface-rim: rgba(255, 255, 255, 0.88);
+  --surface-border: rgba(17, 18, 20, 0.085);
+  --surface-wash: rgba(17, 18, 20, 0.042);
+  --surface-wash-hover: rgba(17, 18, 20, 0.08);
+  --surface-divider: rgba(17, 18, 20, 0.075);
+  --modal-scrim: rgba(11, 11, 13, 0.42);
+
+  --shadow-panel: 0 1px 2px rgba(17, 18, 20, 0.04), 0 10px 26px -14px rgba(17, 18, 20, 0.10);
+  --shadow-chrome: 0 4px 16px -6px rgba(17, 18, 20, 0.12), 0 14px 32px -16px rgba(17, 18, 20, 0.16);
+  --shadow-glow: 0 8px 22px -6px rgba(180, 121, 31, 0.42);
+
+  /* Ink */
+  --ink-primary: #111214;
+  --ink-secondary: rgba(17, 18, 20, 0.64);
+  --ink-muted: rgba(17, 18, 20, 0.48);
+  --ink-unit: rgba(17, 18, 20, 0.42);
+  --ink-on-glow: #1C1508;
+
+  /* Amber Tint & Muted Semantic Colors */
+  --tint-amber: #B4791F;
+  --tint-amber-soft: rgba(180, 121, 31, 0.12);
+  --tint-glow: #F2C97A;
+  --tint-glow-hover: #E9BC65;
+  --semantic-ok: #2A7E56;
+  --semantic-ok-soft: rgba(42, 126, 86, 0.11);
+  --semantic-warn: #B4791F;
+  --semantic-warn-soft: rgba(180, 121, 31, 0.12);
+  --semantic-danger: #B93F3F;
+  --semantic-danger-soft: rgba(185, 63, 63, 0.11);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0B0B0D;
+  --bg-mist: #1D2730;
+  --bg-glow: #E9B45C;
+  --bg-atmosphere:
+    radial-gradient(420px 360px at 14% -6%, rgba(56, 78, 96, 0.34) 0%, rgba(36, 48, 60, 0.14) 48%, transparent 74%),
+    radial-gradient(360px 320px at 88% 4%, rgba(233, 180, 92, 0.18) 0%, rgba(233, 180, 92, 0.06) 48%, transparent 74%),
+    radial-gradient(400px 340px at 50% 102%, rgba(44, 60, 74, 0.22) 0%, transparent 72%);
+
+  --surface-panel: rgba(24, 24, 28, 0.72);
+  --surface-panel-strong: rgba(30, 30, 35, 0.88);
+  --surface-chrome: rgba(26, 26, 31, 0.74);
+  --surface-chrome-strong: rgba(22, 22, 27, 0.90);
+  --surface-rim: rgba(255, 255, 255, 0.14);
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-wash: rgba(255, 255, 255, 0.065);
+  --surface-wash-hover: rgba(255, 255, 255, 0.11);
+  --surface-divider: rgba(255, 255, 255, 0.09);
+
+  --shadow-panel: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px -16px rgba(0, 0, 0, 0.56);
+  --shadow-chrome: 0 6px 20px -6px rgba(0, 0, 0, 0.44), 0 16px 36px -14px rgba(0, 0, 0, 0.64);
+  --shadow-glow: 0 8px 24px -6px rgba(233, 180, 92, 0.34);
+
+  --ink-primary: #F4F4F1;
+  --ink-secondary: rgba(244, 244, 241, 0.68);
+  --ink-muted: rgba(244, 244, 241, 0.48);
+  --ink-unit: rgba(244, 244, 241, 0.42);
+  --ink-on-glow: #1A1408;
+
+  --tint-amber: #E9B45C;
+  --tint-amber-soft: rgba(233, 180, 92, 0.15);
+  --tint-glow: #F2C97A;
+  --tint-glow-hover: #F6D694;
+  --semantic-ok: #5EB889;
+  --semantic-ok-soft: rgba(94, 184, 137, 0.15);
+  --semantic-warn: #E9B45C;
+  --semantic-warn-soft: rgba(233, 180, 92, 0.15);
+  --semantic-danger: #E06C6C;
+  --semantic-danger-soft: rgba(224, 108, 108, 0.15);
+
+  --surface-panel-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 28%, transparent 52%);
+  --modal-scrim: rgba(2, 2, 4, 0.62);
+}
